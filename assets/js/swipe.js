@@ -123,6 +123,7 @@
 
   /* ---- carousels: native snapping, plus dots that follow ---- */
   $$('.cards, .sec .pair, .phases, .machines, .road, .shots').forEach(box => {
+    if (box.children.length < 2) return;
     const dots = document.createElement('div');
     dots.className = 'dots';
     dots.setAttribute('aria-hidden', 'true');

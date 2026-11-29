@@ -157,7 +157,7 @@ def board(i, n, ids):
     dls = [(f"{doc}-schematic.pdf", "Schematic (PDF)"), (f"{doc}-board.pdf", "Board layout (PDF)"), (f"{doc}-bom.csv", "Parts list (CSV)")]
     if i in PLD:
         dls.append((PLD[i] + ".pld", "PLD source"))
-    dl = "".join(f'<li><a href="../assets/docs/{f}">{t}</a></li>' for f, t in dls) + (f'<li><a href="{i}-notes.html">Full design notes</a></li>' if has_notes else "")
+    dl = "".join(f'<li><a href="../assets/docs/{f}">{t}</a></li>' for f, t in dls) + (f'<li><a href="{i}-notes.html">My notes: how it works and the issues</a></li>' if has_notes else "")
     held = '<p class="small">Game and BIOS ROMs are not published.</p>' if i == "mtx" else ""
     pages = SHEETS.get(i, ["Main sheet"])
     mb = round(os.path.getsize(os.path.join(ROOT, "assets", "3d", i + ".glb")) / 1e6, 1)
@@ -172,7 +172,7 @@ def board(i, n, ids):
 <div class="model" data-glb="../assets/3d/{i}.glb"><img src="../assets/img/iso-{i}.webp" width="1300" height="850" alt="Render of the {E(name)}"><button type="button" class="mgo"><span>Rotate in 3D · {mb} MB</span></button></div></div></header>
 <section class="dark sec"><div class="wrap"><h2>What's on the board</h2>
 <div class="map{' wide' if wide else ''}"><div class="pic"><div class="inner"><img src="../assets/img/top-{i}.webp" width="{size[0]}" height="{size[1]}" alt="{E(name)} from above">{spots}</div></div><ol class="plist">{parts}</ol></div></div></section>
-<section class="paper sec"><div class="wrap cols3">{"".join(f"<div><h2>{h}</h2>{ul(d[x])}</div>" for h, x in (("How it works", "how"), ("What it took", "won"), ("Next revision", "next")) if d[x])}</div></section>
+<section class="paper sec"><div class="wrap cols3">{"".join(f"<div><h2>{h}</h2>{ul(d[x])}</div>" for h, x in (("How it works", "how"), ("What it took", "won"), ("Issues", "next")) if d[x])}</div></section>
 {EXTRA.get(i, "")}
 <section class="dark sec" id="schematic"><div class="wrap"><h2>Schematic</h2><p class="soft">Tap to open it full screen, then pinch, scroll or drag to explore. It stays sharp at any zoom.</p>
 <div class="sheets">{thumbs}</div></div></section>
@@ -198,7 +198,7 @@ def notes(i):
     toc = "".join(f'<li><a href="#{k}">{re.sub("<[^>]+>", "", x)}</a></li>' for k, x in heads)
     h = f'<details class="toc"><summary>Contents</summary><ul>{toc}</ul></details>' + h
     name = META[i][0]
-    return page(name + " design notes", f"Design analysis of the NOVAZ80 {name}.",
+    return page(name + ": my notes", f"My notes on the NOVAZ80 {name}: how it works and the issues I know about.",
                 f'<section class="paper sec"><div class="wrap"><p><a class="more" href="{i}.html">← {E(name)}</a></p><article class="notes">{h}</article></div></section>')
 
 

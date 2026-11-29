@@ -579,3 +579,43 @@ svg .kt{font-size:12px;font-weight:700;fill:#111}
 }
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* the upload, filmed twice and synced: terminal + programmer LEDs */
+.vid{margin:36px 0 0}
+.vid video{display:block;width:100%;height:auto;aspect-ratio:8/3;background:var(--term);border:1px solid #3a3560;border-radius:6px}
+.vid figcaption{color:var(--grey)}
+.leds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0 0;padding:0;list-style:none;font-size:.9rem;line-height:1.35}
+.leds li{padding:10px 10px 10px 12px;border:1px solid var(--line);border-radius:4px;color:var(--grey);transition:color .2s,border-color .2s,background .2s}
+.leds li b{display:block;color:var(--white);font-stretch:108%}
+.leds li.on{border-color:var(--red-lit);background:#1d1a26;color:var(--white)}
+.leds i{display:inline-block;width:9px;height:9px;margin-right:4px;border-radius:50%;vertical-align:1px}
+.leds .r{background:#ff3b30}.leds .b{background:#4f6bff}
+@media (max-width:640px){
+  .vid video{aspect-ratio:2/3}
+  .leds{grid-template-columns:minmax(0,1fr)}
+  .leds li{padding:8px 10px}
+}
+
+/* hero: the in-circuit programmer at work behind the headline */
+.photo-hero{position:relative;isolation:isolate;background:var(--ink);display:flex;align-items:center;min-height:min(72svh,680px)}
+.photo-hero .backdrop video{position:absolute;top:0;right:0;width:64%;height:100%;object-fit:cover;object-position:50% 40%;z-index:-2}
+.photo-hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,var(--ink) 0 36%,rgba(11,11,13,.5) 46%,rgba(11,11,13,0) 60%)}
+.photo-hero .wrap{display:block;width:100%}
+.photo-hero .pitch{max-width:40%}
+.photo-hero p{color:#e6e4df;font-size:clamp(1.2rem,2vw,1.5rem)}
+@media(max-width:900px){
+  .photo-hero{display:block;min-height:0}
+  .photo-hero .backdrop{position:relative;aspect-ratio:16/10;overflow:hidden}
+  .photo-hero .backdrop video{inset:0;width:100%;object-position:50% 45%}
+  .photo-hero .backdrop::after{content:"";position:absolute;inset:auto 0 0;height:35%;background:linear-gradient(0deg,var(--ink),rgba(11,11,13,0))}
+  .photo-hero::before{content:none}
+  .photo-hero .pitch{max-width:none}
+}
+@media(max-height:500px) and (min-width:560px){
+  .photo-hero{display:flex;min-height:calc(100svh - 56px)}
+  .photo-hero .backdrop{position:static;aspect-ratio:auto}
+  .photo-hero .backdrop video{inset:0 0 auto auto;width:60%}
+  .photo-hero .backdrop::after{content:none}
+  .photo-hero::before{content:"";background:linear-gradient(90deg,var(--ink) 0 38%,rgba(11,11,13,0) 58%)}
+  .photo-hero .pitch{max-width:42%}
+}

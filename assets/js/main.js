@@ -138,3 +138,45 @@
     draw();
   }
 })();
+
+/* upload video: play while on screen, light up the LED phase being shown */
+(() => {
+  const v = document.querySelector('#upvid video');
+  if (!v) return;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tall = matchMedia('(max-width:640px)');
+  const pick = () => {
+    const k = tall.matches ? 'tall' : 'wide', src = `assets/video/upload-${k}.mp4`;
+    v.poster = v.dataset[k];
+    if (v.currentSrc && !v.currentSrc.endsWith(src)) {
+      const t = v.currentTime, run = !v.paused;
+      v.src = src;
+      v.addEventListener('loadedmetadata', () => { v.currentTime = t; if (run) v.play().catch(() => {}); }, { once: true });
+    }
+  };
+  pick();
+  tall.addEventListener('change', pick);
+  const steps = [...document.querySelectorAll('#upvid .leds li')];
+  const mark = () => {
+    let cur = null;
+    for (const li of steps) if (v.currentTime >= +li.dataset.t) cur = li;
+    if (v.currentTime >= +v.dataset.idle) cur = steps[0];
+    steps.forEach(li => li.classList.toggle('on', li === cur));
+  };
+  v.addEventListener('timeupdate', mark);
+  v.addEventListener('seeked', mark);
+  if (!calm && 'IntersectionObserver' in window) {
+    new IntersectionObserver(e => {
+      if (e[0].isIntersecting) v.play().catch(() => {});
+      else v.pause();
+    }, { threshold: .5 }).observe(v);
+  }
+})();
+
+/* hero video: still frame for reduced motion, and no playing while off screen */
+(() => {
+  const v = document.getElementById('herovid');
+  if (!v) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); return; }
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }).observe(v);
+})();

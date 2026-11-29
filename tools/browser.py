@@ -26,13 +26,17 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
         super().end_headers()
 
 
+class Server(http.server.ThreadingHTTPServer):
+    request_queue_size = 64  # the default of 5 refuses connections while videos and images load together
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--out", default=os.path.join(ROOT, "tools", "shots"))
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
-    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=ROOT))
+    srv = Server(("127.0.0.1", 0), partial(Quiet, directory=ROOT))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     base = f"http://127.0.0.1:{srv.server_port}/"
     pages = ["index.html", "credits.html", "design.html"] + sorted("boards/" + os.path.basename(p) for p in glob.glob(os.path.join(ROOT, "boards", "*.html")))
@@ -124,6 +128,11 @@ def main():
         pg.evaluate("document.querySelector('#term').scrollIntoView({block:'center'})")
         pg.wait_for_function("document.querySelector('#term').textContent.length<200")
         pg.wait_for_function("document.querySelector('#term').textContent.includes('17.703169')", timeout=30000)
+        pg.evaluate("document.querySelector('#upvid video').scrollIntoView({block:'center'})")
+        pg.wait_for_function("document.querySelector('#upvid video').currentTime>9.5", timeout=20000)
+        ok("upload video plays wide and lights the echo phase",
+           pg.evaluate("v=>v.currentSrc.endsWith('upload-wide.mp4')&&v.videoWidth===1280", pg.query_selector("#upvid video"))
+           and pg.locator("#upvid .leds li.on").inner_text().startswith("Echo"))
         pg.goto(base + "boards/mtx.html")
         mem = lambda: pg.inner_text("#mem")
         ok("MTX reset map", "BASIC" in mem() and "ROM A" in mem())
@@ -157,6 +166,7 @@ def main():
             pg.evaluate("document.querySelector('#nov').scrollIntoView({behavior:'instant'})")
             pg.wait_for_timeout(900)
             ok(f"{pw} year strip follows", pg.inner_text(".years [aria-current]") == "MTX512")
+            ok(f"{pw} upload video is the tall one", pg.evaluate("(v=>v.currentSrc.endsWith('upload-tall.mp4')&&v.poster.endsWith('upload-tall-poster.jpg'))(document.querySelector('#upvid video'))"))
             pg.goto(base + "boards/io1.html")
             pg.locator(".plist button").last.scroll_into_view_if_needed()
             pg.wait_for_timeout(300)
@@ -179,20 +189,23 @@ def main():
         for pw, ph in ((411, 960), (344, 882), (750, 832)):
             pg.set_viewport_size({"width": pw, "height": ph})
             pg.goto(base + "index.html")
-            pg.evaluate("window.scrollTo({top:document.querySelector('.pager').getBoundingClientRect().top+scrollY+300,behavior:'instant'})")
+            pg.evaluate("document.querySelector('#spark .lede').scrollIntoView({block:'center',behavior:'instant'})")
             pg.wait_for_timeout(300)
-            swipe(pw * .85, pw * .15, ph * .6)
-            ok(f"{pw} swipe left goes to Ben Eater (got {cur_year()})", cur_year() == "Ben Eater")
-            hy = pg.evaluate("document.querySelector('#spark h2').getBoundingClientRect().top")
-            ok(f"{pw} next page opens at its heading ({hy:.0f})", 0 < hy < ph * .4)
-            swipe(pw * .15, pw * .85, ph * .6)
-            ok(f"{pw} swipe right goes back (got {cur_year()})", cur_year() == "1983")
+            ly = (lambda b: b["y"] + b["height"] / 2)(box("#spark .lede"))
+            swipe(pw * .85, pw * .15, ly)
+            ok(f"{pw} swipe left goes to Z80 (got {cur_year()})", cur_year() == "Z80")
+            hy = pg.evaluate("document.querySelector('#mar h2').getBoundingClientRect().top")
+            ok(f"{pw} next page opens with its heading on screen ({hy:.0f})", 0 < hy < ph * .6)
+            swipe(pw * .15, pw * .85, ph * .5)
+            ok(f"{pw} swipe right goes back (got {cur_year()})", cur_year() == "Ben Eater")
             if "index.html" not in pg.url:
                 note("behaviour", "swipe left the page")
                 continue
+            pg.evaluate("document.querySelector('#spark .lede').scrollIntoView({block:'start',behavior:'instant'})")
+            pg.wait_for_timeout(300)
             y0 = pg.evaluate("scrollY")
             swipe(pw * .5, pw * .48, ph * .75, y1=ph * .35)
-            ok(f"{pw} vertical drag still scrolls", pg.evaluate("scrollY") > y0 + 80 and cur_year() == "1983")
+            ok(f"{pw} vertical drag still scrolls", pg.evaluate("scrollY") > y0 + 80 and cur_year() == "Ben Eater")
             pg.click(".years a:has-text('MTX512')")
             pg.wait_for_timeout(700)
             hp = pg.evaluate("[document.querySelector('.pager').offsetHeight,document.querySelector('#nov').offsetHeight]")

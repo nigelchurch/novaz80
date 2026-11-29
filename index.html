@@ -16,48 +16,31 @@
 <nav class="nav" aria-label="Main"><div class="wrap"><a class="brand" href="#top">NOVAZ80</a>
 <ul><li><a href="#story">Story</a></li><li><a href="#design">Design</a></li><li><a href="#build">Build</a></li><li><a href="#bus">Bus</a></li><li><a href="#boards">Boards</a></li></ul></div></nav>
 
-<header class="hero" id="top"><div class="wrap">
-  <div>
-    <h1>The home computer, rebuilt one board at a time.</h1>
-    <p>Stack the same small boards three ways and you get a Z80 machine, a 6502 machine, or a Memotech MTX512 that runs its original software.</p>
+<header class="hero photo-hero" id="top">
+  <div class="backdrop"><video id="herovid" autoplay muted loop playsinline preload="auto" poster="assets/video/hero-leds-poster.jpg" aria-label="The NOVAZ80 stack on a desk, its in-circuit programmer's lights flashing as a ROM is written">
+    <source media="(max-width:640px)" src="assets/video/hero-leds-540.mp4" type="video/mp4">
+    <source src="assets/video/hero-leds-720.mp4" type="video/mp4">
+  </video></div>
+  <div class="wrap"><div class="pitch">
+    <h1>Beyond Ben&nbsp;Eater</h1>
+    <p>Straight to PCB</p>
     <div class="btns"><a class="btn" href="#story">Read the story</a><a class="btn ghost" href="#build">Build a machine</a></div>
-  </div>
-  <div class="stack" style="--n:5"><div class="deck">
-    <img src="assets/img/iso-pr1.webp" width="1300" height="850" alt="" style="--i:0">
-    <img src="assets/img/iso-z80.webp" width="1300" height="850" alt="" style="--i:1">
-    <img src="assets/img/iso-vdp.webp" width="1300" height="850" alt="" style="--i:2">
-    <img src="assets/img/iso-io1.webp" width="1300" height="850" alt="" style="--i:3">
-    <img src="assets/img/iso-io2.webp" width="1300" height="850" alt="Five NOVAZ80 boards stacked, with an LCD on top" style="--i:4">
   </div></div>
-</div></header>
+</header>
 <div class="plate"><div class="wrap"><div class="wordmark">NOVAZ80</div><div class="bars"></div>
   <dl class="specs"><div><dt>boards</dt><dd>8</dd></div><div><dt>machines</dt><dd>3</dd></div><div><dt>bus pins</dt><dd>64</dd></div><div><dt>per module</dt><dd>100 × 100 mm</dd></div></dl>
 </div></div>
 
 <main id="main">
 <div class="tale" id="story">
-<nav class="years" aria-label="Story chapters"><ul><li><a href="#c1983">1983</a></li><li><a href="#spark">Ben Eater</a></li><li><a href="#mar">Z80</a></li><li><a href="#apr">Programmer</a></li><li><a href="#may">Modular</a></li><li><a href="#aug">Video</a></li><li><a href="#sep">6502</a></li><li><a href="#nov">MTX512</a></li><li><a href="#later">Faster</a></li><li><a href="#line">Timeline</a></li></ul></nav>
+<nav class="years" aria-label="Story chapters"><ul><li><a href="#spark">Ben Eater</a></li><li><a href="#mar">Z80</a></li><li><a href="#apr">Programmer</a></li><li><a href="#may">Modular</a></li><li><a href="#aug">Video</a></li><li><a href="#sep">6502</a></li><li><a href="#nov">MTX512</a></li><li><a href="#later">Faster</a></li><li><a href="#line">Timeline</a></li></ul></nav>
 <div class="pager">
 <div class="paper">
-
-<section class="chapter" id="c1983"><div class="wrap">
-  <div class="when">1983<small>The Memotech MTX</small></div>
-  <div>
-    <h2>I've always loved the MTX.</h2>
-    <p class="lede">NOVAZ80 is a hobby project, built just for fun. One machine was in the back of my mind from the start.</p>
-    <div class="two">
-      <p>The Memotech MTX 500 had a 4 MHz Z80, 32 KB of RAM, a full-travel keyboard and a case of brushed, extruded aluminium. It was arguably the most elegant of the budget home computers.</p>
-      <p>It arrived late, was poorly marketed and never sold as it should have. That only makes it more fun to bring back.</p>
-    </div>
-    <figure class="photo cut"><img src="assets/img/photo-mtx500.webp" width="1600" height="960" alt="Black Memotech MTX500 computer with a red pinstripe across the case"><figcaption>The Memotech MTX 500. <span class="cr">Photo: <a href="https://commons.wikimedia.org/wiki/File:Memotech_MTX500_(cropped).jpg">Bilby</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, resized.</span></figcaption></figure>
-    <div class="ph"><span class="tag">Live photo: mtx-manual.jpg</span><b>The surviving MTX manual</b><span>The cover, or the schematics at the back that the CPU board came from.</span></div>
-  </div>
-</div></section>
 
 <section class="chapter" id="spark"><div class="wrap">
   <div class="when">The spark<small>Ben Eater's 6502</small></div>
   <div>
-    <h2>It started with Ben Eater.</h2>
+    <h2>It started with Ben Eater</h2>
     <p class="lede">Ben Eater's videos build a working 6502 computer on breadboards, one wire and one reason at a time. Without them there would be no NOVAZ80. The teaching and the original design are his: <a class="more" href="https://eater.net/6502">eater.net/6502</a>.</p>
     <div class="two">
       <p>I skipped the breadboard and went straight to a PCB. I know myself: one miswired jumper and I'd have lost patience debugging it before I'd even started.</p>
@@ -73,8 +56,8 @@
       <li><img src="assets/img/ph/leg-5-900.webp" srcset="assets/img/ph/leg-5-900.webp 900w, assets/img/ph/leg-5-1600.webp 1600w" sizes="(max-width:640px) 80vw, 380px" width="900" height="660" alt="The blue programmable Z80 board with empty sockets"><time>Apr 2022</time><b>Z80, programmed in place</b><span>Z80-003. The first that could be programmed without pulling the ROM, with options for a monitor and in-circuit programming.</span></li>
       <li><img src="assets/img/ph/leg-6-900.webp" srcset="assets/img/ph/leg-6-900.webp 900w, assets/img/ph/leg-6-1600.webp 1600w" sizes="(max-width:640px) 80vw, 380px" width="900" height="663" alt="The purple Z80 in-circuit loader board"><time>May 2022</time><b>Z80 with an on-board loader</b><span>Z80-004. A slot for a microcontroller to program the ROM. Abandoned, and the programmer became a board of its own instead.</span></li>
       <li><img src="assets/img/ph/leg-7-900.webp" srcset="assets/img/ph/leg-7-900.webp 900w, assets/img/ph/leg-7-1600.webp 1600w" sizes="(max-width:640px) 80vw, 380px" width="900" height="500" alt="The v001 boards side by side on their base, with the external programmer"><time>Mid 2022</time><b>v001, the first modular set</b><span>The first modular system to run, and it still runs the same operating system. Boards sit in fixed places on a simple base, and the programmer sits outside.</span></li>
-      <li><span class="nopic">Photo to come</span><time>Late 2022</time><b>v101</b><span>The programmer joins the base.</span></li>
-      <li><img src="assets/img/ph/leg-9-900.webp" srcset="assets/img/ph/leg-9-900.webp 900w, assets/img/ph/leg-9-1600.webp 1600w" sizes="(max-width:640px) 80vw, 380px" width="900" height="739" alt="A v102 stack of white boards"><time>2023</time><b>v102</b><span>Every board carries the whole bus, in any order.</span></li>
+      <li><img src="assets/img/ph/leg-8-900.webp" srcset="assets/img/ph/leg-8-900.webp 900w, assets/img/ph/leg-8-1600.webp 1600w" sizes="(max-width:640px) 80vw, 380px" width="900" height="763" alt="A v101 stack of black boards"><time>Late 2022</time><b>v101</b><span>The first complete modular range. Each board had its own place on the base, and it was far too easy to plug one in wrongly. Several hard-to-find chips died that way.</span></li>
+      <li><img src="assets/img/ph/leg-9-900.webp" srcset="assets/img/ph/leg-9-900.webp 900w, assets/img/ph/leg-9-1600.webp 1600w" sizes="(max-width:640px) 80vw, 380px" width="900" height="739" alt="A v102 stack of white boards"><time>2023</time><b>v102</b><span>Made foolproof. Every board carries the whole bus, fits in any place and goes together only one way. If the designer kept getting it wrong, so would everyone else.</span></li>
     </ol>
     <p class="small soft">Dates are approximate: the early boards came in quick succession. Their chips have since moved to the current boards, which is why the sockets are empty.</p>
   </div>
@@ -83,7 +66,7 @@
 <section class="chapter" id="mar"><div class="wrap">
   <div class="when">Mar 2022<small>Z80 SBC</small></div>
   <div>
-    <h2>The ROM spent more time out of the board than in it.</h2>
+    <h2>The ROM spent more time out of the board than in it</h2>
     <div class="two">
       <p>The point was to learn to code, and that takes many tries. Each one meant pulling the ROM, programming it and pushing it back. A zero-insertion-force (ZIF) socket on the second 6502 board helped, but not enough.</p>
       <p>The same approach went into a Z80 board, using the processor inside the MTX. It was a complete computer, but changing its program was still slow. The next version could be programmed without taking the ROM out.</p>
@@ -97,7 +80,7 @@
 <section class="chapter" id="apr"><div class="wrap">
   <div class="when">Apr 2022<small>In-circuit programming</small></div>
   <div>
-    <h2>Code, click, upload.</h2>
+    <h2>Code, click, upload</h2>
     <p class="lede">So I built a programmer that takes the bus away from the CPU and writes the ROM where it sits.</p>
     <p class="soft">Below is one of my own uploads: the MTX system ROM, 32,768 bytes sent, checked, burned and verified in 17.7 seconds. The replay is shortened.</p>
     <div class="duo">
@@ -124,7 +107,22 @@ Process complete (duration 0:00:17.703169)</pre></div>
       <ol class="steps"><li>One command in VS Code assembles the source.</li><li>A Python script finds the programmer and sends the binary.</li><li>The programmer buffers it in serial RAM and echoes it back for checking.</li><li>It requests the bus. The CPU lets go of its address, data and control lines.</li><li>It writes the ROM, reads every byte back and compares.</li><li>It releases the bus and resets the target, which runs the new code.</li></ol>
     </div>
     <p style="margin-top:24px"><a class="more" href="design.html#flow">The full flow, step by step</a></p>
-    <div class="ph"><span class="tag">Video: upload-on-bench.mp4</span><b>The programmer at work</b><span>Ten to twenty seconds of the red and blue LEDs during an upload, then the target restarting.</span></div>
+    <h3 style="margin-top:48px">The same upload, from both sides</h3>
+    <p class="soft">Another run, filmed twice at once: the terminal on the PC, and the stack on the desk with the fast programmer second from the bottom. The two films are synced. The programmer has two status LEDs, and they tell you what it is doing.</p>
+    <figure class="vid" id="upvid">
+      <video controls muted playsinline loop preload="metadata" width="1280" height="480" poster="assets/video/upload-wide-poster.jpg" data-wide="assets/video/upload-wide-poster.jpg" data-tall="assets/video/upload-tall-poster.jpg" data-idle="20.1" aria-label="A 32 KB Z80 ROM upload: the VS Code terminal and the programmer's LEDs, side by side and in sync. No sound.">
+        <source src="assets/video/upload-tall.mp4" type="video/mp4" media="(max-width:640px)">
+        <source src="assets/video/upload-wide.mp4" type="video/mp4">
+      </video>
+      <ol class="leds">
+        <li data-t="0"><b><i class="r"></i>Waiting</b>Red flashes slowly until bytes arrive.</li>
+        <li data-t="3.0"><b><i class="b"></i>Receiving</b>Blue flashes as 32 KB fills the serial RAM.</li>
+        <li data-t="8.6"><b><i class="r"></i><i class="b"></i>Echo check</b>Both flash fast while every tenth byte goes back to the PC.</li>
+        <li data-t="11.2"><b><i class="r"></i><i class="b"></i>Burning</b>The bus is taken. 512 pages of 64 bytes are written, then every byte is read back.</li>
+        <li data-t="16.3"><b><i class="b"></i>Verified</b>Blue stays on. The bus is handed back and the Z80 restarts on the new code.</li>
+      </ol>
+      <figcaption>A 32 KB Z80 ROM in 15.1 seconds, from the command to a verified chip. No sound.</figcaption>
+    </figure>
   </div>
 </div></section>
 </div>
@@ -133,7 +131,7 @@ Process complete (duration 0:00:17.703169)</pre></div>
 <section class="chapter" id="may"><div class="wrap">
   <div class="when">May 2022<small>Making it modular</small></div>
   <div>
-    <h2>One bus, so any board can sit anywhere.</h2>
+    <h2>One bus, so any board can sit anywhere</h2>
     <div class="two">
       <p>JLCPCB's best price covers boards up to 100 × 100 mm. That limit became the standard. Smaller boards also meant each design could be proved before the next began.</p>
       <p>Every board carries the whole bus through its four corners, so stacking order does not matter electrically. It also buried the signals I wanted to probe. The answer was a flat version of the same machine.</p>
@@ -144,6 +142,12 @@ Process complete (duration 0:00:17.703169)</pre></div>
       <figure><img src="assets/img/flat.webp" width="1600" height="960" alt="Three boards side by side on a backplane programmer"><figcaption>Flat: the same machine on the three-pad programmer, open to a probe.</figcaption></figure>
     </div>
     <div class="shots"><figure class="shot"><img src="assets/img/ph/stack-real-900.webp" srcset="assets/img/ph/stack-real-900.webp 900w, assets/img/ph/stack-real-1600.webp 1600w" sizes="(max-width:640px) 84vw, 520px" width="900" height="786" alt="A real stack of four NOVAZ80 boards"><figcaption><b>As built: stacked</b></figcaption></figure><figure class="shot"><img src="assets/img/ph/flat-real-900.webp" srcset="assets/img/ph/flat-real-900.webp 900w, assets/img/ph/flat-real-1600.webp 1600w" sizes="(max-width:640px) 84vw, 520px" width="900" height="507" alt="NOVAZ80 boards side by side on the programmer, with the keyboard"><figcaption><b>As built: side by side</b> With the LCD board and the keyboard.</figcaption></figure></div>
+    <h3 style="margin-top:40px">v101, the range before this one</h3>
+    <div class="two">
+      <p>v101 was the first complete set: CPU, I/O, video and sound, and a programmer that joined the stack instead of hanging off the side. The boards were black, and each one was made for its own place.</p>
+      <p>That was its weakness. It was far too easy to plug a board into the wrong place, and a few chips that are hard to find today did not survive it. v102 keeps the same circuits, carries the whole bus on every board and only goes together one way.</p>
+    </div>
+    <div class="shots"><figure class="shot"><img src="assets/img/ph/v101-z80-900.webp" srcset="assets/img/ph/v101-z80-900.webp 900w, assets/img/ph/v101-z80-1600.webp 1600w" sizes="(max-width:640px) 84vw, 520px" width="900" height="653" alt="The black v101 Z80 board with its right-angle bus connector"><figcaption><b>Z80 CPU</b></figcaption></figure><figure class="shot"><img src="assets/img/ph/v101-io1-900.webp" srcset="assets/img/ph/v101-io1-900.webp 900w, assets/img/ph/v101-io1-1600.webp 1600w" sizes="(max-width:640px) 84vw, 520px" width="900" height="609" alt="The black v101 I/O board with serial, USB and keyboard sockets"><figcaption><b>I/O</b></figcaption></figure><figure class="shot"><img src="assets/img/ph/v101-vdp-900.webp" srcset="assets/img/ph/v101-vdp-900.webp 900w, assets/img/ph/v101-vdp-1600.webp 1600w" sizes="(max-width:640px) 84vw, 520px" width="900" height="712" alt="The black v101 video and sound board with its RCA sockets"><figcaption><b>Video and sound</b></figcaption></figure><figure class="shot"><img src="assets/img/ph/v101-pr1-900.webp" srcset="assets/img/ph/v101-pr1-900.webp 900w, assets/img/ph/v101-pr1-1600.webp 1600w" sizes="(max-width:640px) 84vw, 520px" width="900" height="626" alt="The black v101 programmer board, mostly empty, with a microcontroller in the middle"><figcaption><b>Programmer</b> Labelled Z80 ICPP: in-circuit parallel programmer.</figcaption></figure></div>
     <p style="margin-top:24px"><a class="more" href="design.html#stacked">See the block diagrams</a> or go <a class="more" href="boards/io1.html">inside the I/O board</a></p>
   </div>
 </div></section>
@@ -151,20 +155,20 @@ Process complete (duration 0:00:17.703169)</pre></div>
 <section class="chapter" id="aug"><div class="wrap">
   <div class="when">Aug 2022<small>Video and sound</small></div>
   <div>
-    <h2>Something to look at.</h2>
+    <h2>Something to look at</h2>
     <div class="two">
       <p>The video board uses the same display and sound chips as the Memotech. The display chip expects dynamic RAM that is long obsolete, so one static RAM and three latches stand in for it.</p>
       <p>The hard part was timing: catching each half of the address at the moment it is valid. A short chain of inverters provides the delay.</p>
     </div>
     <p><a class="more" href="boards/vdp.html">Inside the video and sound board</a></p>
-    <div class="ph"><span class="tag">Live photo: first-picture.jpg</span><b>The first picture on a screen</b><span>A monitor showing any output from the video board.</span></div>
+    <figure class="photo"><img src="assets/img/ph/first-picture-900.webp" srcset="assets/img/ph/first-picture-900.webp 900w, assets/img/ph/first-picture-1600.webp 1600w" sizes="(max-width:640px) 92vw, 760px" width="900" height="552" alt="A small monitor showing an arrow prompt and the words NOVAZ80 Project..."><figcaption>The first picture from the video board: a prompt and one line of text. Not much to look at, but it proved the display chip, its RAM and the address timing all worked.</figcaption></figure>
   </div>
 </div></section>
 
 <section class="chapter" id="sep"><div class="wrap">
   <div class="when">Sep 2022<small>6502 SBC</small></div>
   <div>
-    <h2>The 6502 came back, and had to learn Z80.</h2>
+    <h2>The 6502 came back, and had to learn Z80</h2>
     <div class="two">
       <p>I never gave up on the 6502. A new CPU board swaps in for the Z80 and uses the same programmer, I/O and video boards. The upload command picks the right assembler.</p>
       <p>The bus was designed around the Z80, and the two think differently. Loading a byte from a fixed address takes a Z80 13 clock states and a 6502 just 4 cycles. A clock divider and a PLD on the CPU board bridge the gap.</p>
@@ -178,18 +182,31 @@ Process complete (duration 0:00:17.703169)</pre></div>
 <section class="chapter" id="nov"><div class="wrap">
   <div class="when">Nov 2022<small>Memotech MTX512</small></div>
   <div>
-    <h2>The machine I was working towards all along.</h2>
+    <h2>A Memotech MTX512</h2>
     <p class="lede">With the I/O and video boards already built, one new CPU board turned the stack into a Memotech MTX512.</p>
+    <h3 style="margin-top:36px">At the back of my mind all along</h3>
+    <p>NOVAZ80 was built just for fun, but I've always loved the MTX. It was never the aim, yet it sat at the back of my mind from the first Z80 board. Once the PLDs made the memory and I/O maps switchable, it was within reach.</p>
+    <div class="two">
+      <p>The Memotech MTX 500 had a 4 MHz Z80, 32 KB of RAM, a full-travel keyboard and a case of brushed, extruded aluminium. It was arguably the most elegant of the budget home computers.</p>
+      <p>It arrived late, was poorly marketed and never sold as it should have. That only makes it more fun to bring back.</p>
+    </div>
+    <figure class="photo cut"><img src="assets/img/photo-mtx500.webp" width="1600" height="960" alt="Black Memotech MTX500 computer with a red pinstripe across the case"><figcaption>The Memotech MTX 500. <span class="cr">Photo: <a href="https://commons.wikimedia.org/wiki/File:Memotech_MTX500_(cropped).jpg">Bilby</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, resized.</span></figcaption></figure>
     <figure class="photo "><img src="assets/img/photo-mtx512.webp" width="1600" height="760" alt="Memotech MTX512 computer seen from above on a wooden floor"><figcaption>An original Memotech MTX512. <span class="cr">Photo: <a href="https://commons.wikimedia.org/wiki/File:Memotech_MTX512_(Thomas_Cont%C3%A9).jpg">Thomas Conté</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>, cropped and resized.</span></figcaption></figure>
     <div class="two">
       <p>The board follows the schematics in the back of the original manual. Static RAM replaces the obsolete dynamic RAM. The memory paging and I/O map match the original, and its BIOS, BASIC and games run unmodified.</p>
       <p>The main ROM had an 8 KB block going spare. It now holds my own additions, so I can send Z80 code from VS Code straight into the MTX's RAM and run it. That story will get its own page.</p>
     </div>
     <p><a class="more" href="boards/mtx.html">Inside the MTX board, with its paging</a> and <a class="more" href="boards/kbd.html">the keyboard</a></p>
-    <div class="phs">
-      <div class="ph"><span class="tag">Live photo: mtx-running.jpg</span><b>The MTX stack running a game</b><span>Screen and boards in one shot. The most important photo on the site.</span></div>
+    <figure class="photo"><img src="assets/img/ph/mtx-running-900.webp" srcset="assets/img/ph/mtx-running-900.webp 900w, assets/img/ph/mtx-running-1600.webp 1600w" sizes="(max-width:640px) 92vw, 760px" width="900" height="675" alt="On the bench: the MTX stack lit up, its keyboard in front and an original Memotech game on a small monitor above"><figcaption>The MTX stack on the bench, running an original Memotech game. The keyboard in front is the v101 MTX keyboard, and the screen is fed by the video board.</figcaption></figure>
+    <div class="shots">
       <figure class="shot"><img src="assets/img/ph/mtx-stack-900.webp" srcset="assets/img/ph/mtx-stack-900.webp 900w, assets/img/ph/mtx-stack-1600.webp 1600w" sizes="(max-width:640px) 84vw, 520px" width="900" height="629" alt="The MTX stack of boards connected to its black full-travel keyboard"><figcaption><b>The MTX stack and its keyboard</b> LCD, video, I/O and MTX boards, with the full-travel keyboard.</figcaption></figure>
     </div>
+    <h3 style="margin-top:36px">The original manual and books</h3>
+    <div class="two">
+      <p>The MTX manual, a few books from the time and a pile of Memopad, the Memotech user magazine, all survived. They are full of the details that make a machine what it is: the BASIC, the memory map, the ports.</p>
+      <p>The manual ends with the schematics of the whole computer. My notes for the rebuild are all over them: what the dynamic RAM needs, how the timing has to change, where the I/O options go. Those two pages became the MTX board.</p>
+    </div>
+    <div class="shots"><figure class="shot"><img src="assets/img/ph/manual-900.webp" srcset="assets/img/ph/manual-900.webp 900w, assets/img/ph/manual-1600.webp 1600w" sizes="(max-width:640px) 84vw, 520px" width="659" height="900" alt="The black MTX Series manual with its red stripes"><figcaption><b>The manual</b> BASIC tutorial, reference and operator's manual.</figcaption></figure><figure class="shot"><img src="assets/img/ph/manual-open-900.webp" srcset="assets/img/ph/manual-open-900.webp 900w, assets/img/ph/manual-open-1600.webp 1600w" sizes="(max-width:640px) 84vw, 520px" width="900" height="689" alt="The manual open at the schematics, covered in handwritten notes"><figcaption><b>Pages 214 and 215</b> The schematics, annotated for the rebuild.</figcaption></figure><figure class="shot"><img src="assets/img/ph/books-900.webp" srcset="assets/img/ph/books-900.webp 900w, assets/img/ph/books-1600.webp 1600w" sizes="(max-width:640px) 84vw, 520px" width="900" height="828" alt="Three Memotech books from the 1980s"><figcaption><b>The books</b> The Memotech MTX Program Book by Peter Goode, with books by Ian Sinclair and Audrey Bishop.</figcaption></figure><figure class="shot"><img src="assets/img/ph/memopad-900.webp" srcset="assets/img/ph/memopad-900.webp 900w, assets/img/ph/memopad-1600.webp 1600w" sizes="(max-width:640px) 84vw, 520px" width="900" height="630" alt="A fan of Memopad magazines, one showing a contents page"><figcaption><b>Memopad</b> The Memotech user magazine, with listings, reviews and hardware tips.</figcaption></figure></div>
   </div>
 </div></section>
 </div>
@@ -198,7 +215,7 @@ Process complete (duration 0:00:17.703169)</pre></div>
 <section class="chapter" id="later"><div class="wrap">
   <div class="when">Later<small>A faster programmer</small></div>
   <div>
-    <h2>Sixty-four bytes at a time.</h2>
+    <h2>Sixty-four bytes at a time</h2>
     <div class="two">
       <p>The first programmer reached the bus through I²C expanders and wrote one byte at a time. A full ROM took minutes.</p>
       <p>The ROM's datasheet offered a 64-byte page mode, but only if you can keep up. An ATmega64A has enough pins to drive the bus directly, so the second programmer can. It made the upload above.</p>
@@ -210,7 +227,7 @@ Process complete (duration 0:00:17.703169)</pre></div>
 
 <section class="chapter" id="line"><div class="wrap">
   <div class="when">2022<small>In one line</small></div>
-  <div><h2>Six steps in nine months.</h2>
+  <div><h2>Six steps in nine months</h2>
     <ol class="rail"><li><time datetime="2022-03">Mar</time>Z80 single-board computer</li><li><time datetime="2022-04">Apr</time>In-circuit programmer</li><li><time datetime="2022-05">May</time>I/O board</li><li><time datetime="2022-08">Aug</time>Video and sound board</li><li><time datetime="2022-09">Sep</time>6502 single-board computer</li><li><time datetime="2022-11">Nov</time>Memotech MTX512 recreated</li></ol>
   </div>
 </div></section>
@@ -258,7 +275,7 @@ Process complete (duration 0:00:17.703169)</pre></div>
 
 <section class="sec rule" id="boards"><div class="wrap">
   <h2>The boards, in depth</h2>
-  <p class="soft">Each has a model you can turn in your hand, a parts map, its problems and fixes, schematics and full design notes.</p>
+  <p class="soft">Each has a model you can turn in your hand, a parts map, schematics, and my notes on how it works and the issues I know about.</p>
   <div class="cards">
     <a class="card" href="boards/z80.html"><img src="assets/img/iso-z80-sm.webp" width="640" height="418" alt=""><b>Z80 SBC</b><span>A whole computer on one board</span></a>
     <a class="card" href="boards/6502.html"><img src="assets/img/iso-6502-sm.webp" width="640" height="418" alt=""><b>6502 SBC</b><span>The other processor, same bus</span></a>
@@ -281,7 +298,7 @@ Process complete (duration 0:00:17.703169)</pre></div>
     <p>The boards are built, tested and in use. Documenting them properly turned up faults worth fixing: memories that drive the bus during writes, missing pull-ups while the programmer holds it, too little decoupling.</p>
     <p>Each board page lists its own. They feed a planned four-layer revision with ground planes in the middle of the board.</p>
   </div>
-  <div class="ph"><span class="tag">Scope capture: signal-integrity.png</span><b>Evidence from the bench</b><span>An oscilloscope trace of a 6502 write reaching a Zilog part, or of noise on the two-layer bus.</span></div>
+  <figure class="photo"><img src="assets/img/ph/scope-900.webp" width="800" height="480" alt="Oscilloscope screen: a yellow trace ringing on every edge above a green trace carrying the same ripple"><figcaption>From the bench: two signals on a Z80 board, 200 ns per division. The yellow trace rings on every edge, and the same ripple rides on the green one. Noise like this is why the next revision gets four layers, with ground planes in the middle.</figcaption></figure>
   <h2 id="thanks" style="margin-top:72px">Thanks</h2>
   <div class="two">
     <p><b>Ben Eater</b>, whose 6502 videos started all of this.</p>
